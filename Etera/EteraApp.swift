@@ -9,9 +9,34 @@ import SwiftUI
 
 @main
 struct EteraApp: App {
+    
+    @State private var panelState: PanelState = .partial
+    @State private var searchTerm: String = ""
+    @State private var searchLocation: String? = nil
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            VStack {
+                NavigationBar()
+                VendorsMapView()
+                    .slidingPanel(state: $panelState) {
+                        VendorsListView()
+                    }
+            }
         }
+    }
+}
+
+#Preview {
+    @Previewable @State var panelState: PanelState = .partial
+    @Previewable @State var searchTerm: String = ""
+    @Previewable @State var searchLocation: String? = nil
+    
+    VStack {
+        NavigationBar()
+        VendorsMapView()
+            .slidingPanel(state: $panelState) {
+                VendorsListView()
+            }
     }
 }
